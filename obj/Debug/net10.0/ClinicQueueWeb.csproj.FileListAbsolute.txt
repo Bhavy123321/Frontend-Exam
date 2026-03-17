@@ -1,0 +1,72 @@
+F:\Laptop\Desktop\Clinic Queue\bin\Debug\net10.0\appsettings.Development.json
+F:\Laptop\Desktop\Clinic Queue\bin\Debug\net10.0\appsettings.json
+F:\Laptop\Desktop\Clinic Queue\bin\Debug\net10.0\ClinicQueueWeb.staticwebassets.runtime.json
+F:\Laptop\Desktop\Clinic Queue\bin\Debug\net10.0\ClinicQueueWeb.staticwebassets.endpoints.json
+F:\Laptop\Desktop\Clinic Queue\bin\Debug\net10.0\ClinicQueueWeb.exe
+F:\Laptop\Desktop\Clinic Queue\bin\Debug\net10.0\ClinicQueueWeb.deps.json
+F:\Laptop\Desktop\Clinic Queue\bin\Debug\net10.0\ClinicQueueWeb.runtimeconfig.json
+F:\Laptop\Desktop\Clinic Queue\bin\Debug\net10.0\ClinicQueueWeb.dll
+F:\Laptop\Desktop\Clinic Queue\bin\Debug\net10.0\ClinicQueueWeb.pdb
+F:\Laptop\Desktop\Clinic Queue\obj\Debug\net10.0\rpswa.dswa.cache.json
+F:\Laptop\Desktop\Clinic Queue\obj\Debug\net10.0\ClinicQueueWeb.GeneratedMSBuildEditorConfig.editorconfig
+F:\Laptop\Desktop\Clinic Queue\obj\Debug\net10.0\ClinicQueueWeb.AssemblyInfoInputs.cache
+F:\Laptop\Desktop\Clinic Queue\obj\Debug\net10.0\ClinicQueueWeb.AssemblyInfo.cs
+F:\Laptop\Desktop\Clinic Queue\obj\Debug\net10.0\ClinicQueueWeb.csproj.CoreCompileInputs.cache
+F:\Laptop\Desktop\Clinic Queue\obj\Debug\net10.0\ClinicQueueWeb.MvcApplicationPartsAssemblyInfo.cache
+F:\Laptop\Desktop\Clinic Queue\obj\Debug\net10.0\ClinicQueueWeb.RazorAssemblyInfo.cache
+F:\Laptop\Desktop\Clinic Queue\obj\Debug\net10.0\ClinicQueueWeb.RazorAssemblyInfo.cs
+F:\Laptop\Desktop\Clinic Queue\obj\Debug\net10.0\rjimswa.dswa.cache.json
+F:\Laptop\Desktop\Clinic Queue\obj\Debug\net10.0\rjsmrazor.dswa.cache.json
+F:\Laptop\Desktop\Clinic Queue\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json
+F:\Laptop\Desktop\Clinic Queue\obj\Debug\net10.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+F:\Laptop\Desktop\Clinic Queue\obj\Debug\net10.0\scopedcss\bundle\ClinicQueueWeb.styles.css
+F:\Laptop\Desktop\Clinic Queue\obj\Debug\net10.0\scopedcss\projectbundle\ClinicQueueWeb.bundle.scp.css
+F:\Laptop\Desktop\Clinic Queue\obj\Debug\net10.0\staticwebassets.build.json
+F:\Laptop\Desktop\Clinic Queue\obj\Debug\net10.0\staticwebassets.build.json.cache
+F:\Laptop\Desktop\Clinic Queue\obj\Debug\net10.0\staticwebassets.development.json
+F:\Laptop\Desktop\Clinic Queue\obj\Debug\net10.0\staticwebassets.build.endpoints.json
+F:\Laptop\Desktop\Clinic Queue\obj\Debug\net10.0\swae.build.ex.cache
+F:\Laptop\Desktop\Clinic Queue\obj\Debug\net10.0\ClinicQueueWeb.dll
+F:\Laptop\Desktop\Clinic Queue\obj\Debug\net10.0\refint\ClinicQueueWeb.dll
+F:\Laptop\Desktop\Clinic Queue\obj\Debug\net10.0\ClinicQueueWeb.pdb
+F:\Laptop\Desktop\Clinic Queue\obj\Debug\net10.0\ClinicQueueWeb.genruntimeconfig.cache
+F:\Laptop\Desktop\Clinic Queue\obj\Debug\net10.0\ref\ClinicQueueWeb.dll
+F:\Laptop\Desktop\Clinic Queue\bin\Debug\net10.0\global.json
+F:\Laptop\Desktop\Clinic Queue\bin\Debug\net10.0\auth_token.json
+F:\Laptop\Desktop\Clinic Queue\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
+D:\Frontend-Exam\bin\Debug\net10.0\appsettings.Development.json
+D:\Frontend-Exam\bin\Debug\net10.0\appsettings.json
+D:\Frontend-Exam\bin\Debug\net10.0\auth_token.json
+D:\Frontend-Exam\bin\Debug\net10.0\global.json
+D:\Frontend-Exam\bin\Debug\net10.0\ClinicQueueWeb.staticwebassets.endpoints.json
+D:\Frontend-Exam\bin\Debug\net10.0\ClinicQueueWeb.staticwebassets.runtime.json
+D:\Frontend-Exam\bin\Debug\net10.0\ClinicQueueWeb.exe
+D:\Frontend-Exam\bin\Debug\net10.0\ClinicQueueWeb.deps.json
+D:\Frontend-Exam\bin\Debug\net10.0\ClinicQueueWeb.runtimeconfig.json
+D:\Frontend-Exam\bin\Debug\net10.0\ClinicQueueWeb.dll
+D:\Frontend-Exam\bin\Debug\net10.0\ClinicQueueWeb.pdb
+D:\Frontend-Exam\obj\Debug\net10.0\rpswa.dswa.cache.json
+D:\Frontend-Exam\obj\Debug\net10.0\ClinicQueueWeb.GeneratedMSBuildEditorConfig.editorconfig
+D:\Frontend-Exam\obj\Debug\net10.0\ClinicQueueWeb.AssemblyInfoInputs.cache
+D:\Frontend-Exam\obj\Debug\net10.0\ClinicQueueWeb.AssemblyInfo.cs
+D:\Frontend-Exam\obj\Debug\net10.0\ClinicQueueWeb.csproj.CoreCompileInputs.cache
+D:\Frontend-Exam\obj\Debug\net10.0\ClinicQueueWeb.MvcApplicationPartsAssemblyInfo.cache
+D:\Frontend-Exam\obj\Debug\net10.0\ClinicQueueWeb.RazorAssemblyInfo.cache
+D:\Frontend-Exam\obj\Debug\net10.0\ClinicQueueWeb.RazorAssemblyInfo.cs
+D:\Frontend-Exam\obj\Debug\net10.0\rjimswa.dswa.cache.json
+D:\Frontend-Exam\obj\Debug\net10.0\rjsmrazor.dswa.cache.json
+D:\Frontend-Exam\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json
+D:\Frontend-Exam\obj\Debug\net10.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+D:\Frontend-Exam\obj\Debug\net10.0\scopedcss\bundle\ClinicQueueWeb.styles.css
+D:\Frontend-Exam\obj\Debug\net10.0\scopedcss\projectbundle\ClinicQueueWeb.bundle.scp.css
+D:\Frontend-Exam\obj\Debug\net10.0\staticwebassets.build.json
+D:\Frontend-Exam\obj\Debug\net10.0\staticwebassets.build.json.cache
+D:\Frontend-Exam\obj\Debug\net10.0\staticwebassets.development.json
+D:\Frontend-Exam\obj\Debug\net10.0\staticwebassets.build.endpoints.json
+D:\Frontend-Exam\obj\Debug\net10.0\swae.build.ex.cache
+D:\Frontend-Exam\obj\Debug\net10.0\ClinicQueueWeb.dll
+D:\Frontend-Exam\obj\Debug\net10.0\refint\ClinicQueueWeb.dll
+D:\Frontend-Exam\obj\Debug\net10.0\ClinicQueueWeb.pdb
+D:\Frontend-Exam\obj\Debug\net10.0\ClinicQueueWeb.genruntimeconfig.cache
+D:\Frontend-Exam\obj\Debug\net10.0\ref\ClinicQueueWeb.dll
+D:\Frontend-Exam\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt

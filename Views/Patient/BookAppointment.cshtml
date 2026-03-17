@@ -1,0 +1,49 @@
+@model BookAppointmentViewModel
+@{
+    ViewData["Title"] = "Book Appointment";
+}
+
+<div class="mt-4">
+    <h2>Book Appointment</h2>
+    <div class="card mt-4 p-4 shadow-sm" style="max-width: 500px;">
+        <form asp-action="BookAppointment" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            
+            <div class="mb-3">
+                <label asp-for="AppointmentDate" class="form-label">Appointment Date</label>
+                <input asp-for="AppointmentDate" type="date" class="form-control" min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                <span asp-validation-for="AppointmentDate" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="TimeSlot" class="form-label">Time Slot</label>
+                <select asp-for="TimeSlot" class="form-select">
+                    <option value="">-- Select Time Slot --</option>
+                    <option value="09:00-09:15">09:00 - 09:15</option>
+                    <option value="09:15-09:30">09:15 - 09:30</option>
+                    <option value="09:30-09:45">09:30 - 09:45</option>
+                    <option value="09:45-10:00">09:45 - 10:00</option>
+                    <option value="10:00-10:15">10:00 - 10:15</option>
+                    <option value="10:15-10:30">10:15 - 10:30</option>
+                    <option value="10:30-10:45">10:30 - 10:45</option>
+                    <option value="10:45-11:00">10:45 - 11:00</option>
+                    <option value="11:00-11:15">11:00 - 11:15</option>
+                    <option value="11:15-11:30">11:15 - 11:30</option>
+                </select>
+                <span asp-validation-for="TimeSlot" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label">Notes (Optional)</label>
+                <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Book Appointment</button>
+            <a asp-action="MyAppointments" class="btn btn-secondary ms-2">Cancel</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

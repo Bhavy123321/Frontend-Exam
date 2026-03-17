@@ -1,0 +1,73 @@
+@model List<QueueItem>
+@{
+    ViewData["Title"] = "Today's Queue";
+}
+
+<div class="mt-4">
+    <div class="d-flex justify-content-between align-items-center">
+        <h2>Today's Queue</h2>
+        <a asp-action="TodayQueue" class="btn btn-outline-secondary btn-sm">Refresh</a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success mt-3">@TempData["SuccessMessage"]</div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger mt-3">@TempData["ErrorMessage"]</div>
+    }
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info mt-3">No patients in queue today.</div>
+    }
+    else
+    {
+        <div class="table-responsive mt-4">
+            <table class="table table-striped table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Token</th>
+                        <th>Patient Name</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        var status = item.Status?.ToLower();
+                        <tr>
+                            <td class="fw-bold fs-5 text-primary">@item.TokenNumber</td>
+                            <td>@item.PatientName</td>
+                            <td>
+                                <span class="badge @(status == "done" ? "bg-success" : (status == "waiting" ? "bg-warning text-dark" : (status == "in-progress" || status == "in_progress" ? "bg-info" : "bg-primary")))">
+                                    @item.Status
+                                </span>
+                            </td>
+                            <td>
+                                <div class="btn-group">
+                                    <a asp-action="AddPrescription" asp-route-appointmentId="@item.AppointmentId" 
+                                       class="btn btn-sm btn-primary @(status == "waiting" ? "disabled" : "")">
+                                       + Prescription
+                                    </a>
+                                    <a asp-action="AddReport" asp-route-appointmentId="@item.AppointmentId" 
+                                       class="btn btn-sm btn-info ms-2">
+                                       + Report
+                                    </a>
+                                </div>
+                                @if (status == "waiting")
+                                {
+                                    <div class="text-danger x-small mt-1" style="font-size: 0.7rem;">
+                                        <i class="bi bi-exclamation-circle"></i> Waiting for Receptionist to start session
+                                    </div>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

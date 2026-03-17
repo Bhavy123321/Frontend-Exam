@@ -1,0 +1,32 @@
+@model ClinicInfo
+@{
+    ViewData["Title"] = "Clinic Information";
+}
+
+<div class="mt-4">
+    <h2>Clinic Information</h2>
+
+    @if (ViewBag.ErrorMessage != null)
+    {
+        <div class="alert alert-danger mt-3">@ViewBag.ErrorMessage</div>
+    }
+
+    @if (Model == null || string.IsNullOrEmpty(Model.Name))
+    {
+        <div class="alert alert-warning mt-3">Clinic information is unavailable.</div>
+    }
+    else
+    {
+        <div class="card mt-4 shadow-sm" style="max-width: 600px;">
+            <div class="card-body">
+                <h4 class="card-title">@Model.Name</h4>
+                <hr />
+                <p><strong>Code:</strong> @Model.Code</p>
+                <p><strong>Users:</strong> @Model.UserCount</p>
+                <p><strong>Appointments:</strong> @Model.AppointmentCount</p>
+                <p><strong>Queue Items:</strong> @Model.QueueCount</p>
+                <p><strong>Created:</strong> @(Model.CreatedAt?.ToString("dd MMM yyyy") ?? "-")</p>
+            </div>
+        </div>
+    }
+</div>

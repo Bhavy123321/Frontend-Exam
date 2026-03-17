@@ -1,0 +1,44 @@
+@model List<Report>
+@{
+    ViewData["Title"] = "My Reports";
+}
+
+<div class="mt-4">
+    <h2>My Reports</h2>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info mt-3">No reports found.</div>
+    }
+    else
+    {
+        <div class="row mt-3">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-6 mb-4">
+                    <div class="card shadow-sm h-100 border-start border-info border-4">
+                        <div class="card-header bg-light d-flex justify-content-between">
+                            <strong>Date: @item.CreatedAt.ToString("yyyy-MM-dd")</strong>
+                            <span class="text-muted small">Report #@item.Id</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title text-primary">@item.Diagnosis</h5>
+                            
+                            @if (!string.IsNullOrEmpty(item.TestRecommended))
+                            {
+                                <div class="mb-2">
+                                    <span class="badge bg-outline-info text-info border border-info">Tests: @item.TestRecommended</span>
+                                </div>
+                            }
+
+                            <p class="card-text mt-3">
+                                <strong>Remarks:</strong><br />
+                                @item.Remarks
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

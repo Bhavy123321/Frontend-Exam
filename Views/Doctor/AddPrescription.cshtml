@@ -1,0 +1,107 @@
+@model AddPrescriptionViewModel
+@{
+    ViewData["Title"] = "Add Prescription";
+    var appointmentId = ViewBag.AppointmentId;
+}
+
+<div class="mt-4">
+    <h2>Add Prescription</h2>
+    <div class="card mt-4 p-4 shadow-sm" style="max-width: 800px;">
+        <form asp-action="AddPrescription" method="post">
+            <input type="hidden" name="appointmentId" value="@appointmentId" />
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            
+            <h5>Medicines</h5>
+            <div id="medicines-container">
+                <div class="row mb-3 medicine-row">
+                    <div class="col-md-4">
+                        <label class="form-label small">Name</label>
+                        <input name="Medicines[0].Name" class="form-control" required placeholder="e.g. Paracetamol" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label small">Dosage</label>
+                        <input name="Medicines[0].Dosage" class="form-control" required placeholder="e.g. 500mg" />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label small">Duration</label>
+                        <input name="Medicines[0].Duration" class="form-control" required placeholder="e.g. 5 days" />
+                    </div>
+                    <div class="col-md-1 d-flex align-items-end">
+                        <button type="button" class="btn btn-outline-danger btn-sm remove-medicine" style="display:none;">&times;</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mb-4">
+                <button type="button" id="add-medicine" class="btn btn-outline-success btn-sm">+ Add Another Medicine</button>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Notes" class="form-label">Notes (Optional)</label>
+                <textarea asp-for="Notes" class="form-control" rows="3" placeholder="e.g. After food"></textarea>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Save Prescription</button>
+            <a asp-action="TodayQueue" class="btn btn-secondary ms-2">Cancel</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            let medicineCount = 1;
+            const container = document.getElementById('medicines-container');
+            const addButton = document.getElementById('add-medicine');
+
+            addButton.addEventListener('click', function() {
+                const newRow = document.createElement('div');
+                newRow.className = 'row mb-3 medicine-row';
+                newRow.innerHTML = `
+                    <div class="col-md-4">
+                        <input name="Medicines[${medicineCount}].Name" class="form-control" required placeholder="Name" />
+                    </div>
+                    <div class="col-md-4">
+                        <input name="Medicines[${medicineCount}].Dosage" class="form-control" required placeholder="Dosage" />
+                    </div>
+                    <div class="col-md-3">
+                        <input name="Medicines[${medicineCount}].Duration" class="form-control" required placeholder="Duration" />
+                    </div>
+                    <div class="col-md-1 d-flex align-items-end">
+                        <button type="button" class="btn btn-outline-danger btn-sm remove-medicine">&times;</button>
+                    </div>
+                `;
+                container.appendChild(newRow);
+                medicineCount++;
+                updateRemoveButtons();
+            });
+
+            container.addEventListener('click', function(e) {
+                if (e.target.classList.contains('remove-medicine')) {
+                    e.target.closest('.medicine-row').remove();
+                    reindexMedicines();
+                    updateRemoveButtons();
+                }
+            });
+
+            function reindexMedicines() {
+                const rows = container.querySelectorAll('.medicine-row');
+                medicineCount = 0;
+                rows.forEach(row => {
+                    const inputs = row.querySelectorAll('input');
+                    inputs[0].name = `Medicines[${medicineCount}].Name`;
+                    inputs[1].name = `Medicines[${medicineCount}].Dosage`;
+                    inputs[2].name = `Medicines[${medicineCount}].Duration`;
+                    medicineCount++;
+                });
+            }
+
+            function updateRemoveButtons() {
+                const rows = container.querySelectorAll('.medicine-row');
+                const buttons = container.querySelectorAll('.remove-medicine');
+                buttons.forEach(btn => btn.style.display = rows.length > 1 ? 'block' : 'none');
+            }
+        });
+    </script>
+}

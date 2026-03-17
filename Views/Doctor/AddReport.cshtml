@@ -1,0 +1,40 @@
+@model AddReportViewModel
+@{
+    ViewData["Title"] = "Add Report";
+    var appointmentId = ViewBag.AppointmentId;
+}
+
+<div class="mt-4">
+    <h2>Add Report</h2>
+    <div class="card mt-4 p-4 shadow-sm" style="max-width: 600px;">
+        <form asp-action="AddReport" method="post">
+            <input type="hidden" name="appointmentId" value="@appointmentId" />
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            
+            <div class="mb-3">
+                <label asp-for="Diagnosis" class="form-label">Diagnosis</label>
+                <input asp-for="Diagnosis" class="form-control" placeholder="e.g. Viral Fever" />
+                <span asp-validation-for="Diagnosis" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="TestRecommended" class="form-label">Test Recommended (Optional)</label>
+                <input asp-for="TestRecommended" class="form-control" placeholder="e.g. Blood Test" />
+                <span asp-validation-for="TestRecommended" class="text-danger"></span>
+            </div>
+            
+            <div class="mb-3">
+                <label asp-for="Remarks" class="form-label">Remarks (Optional)</label>
+                <textarea asp-for="Remarks" class="form-control" rows="4" placeholder="Rest for 3 days"></textarea>
+                <span asp-validation-for="Remarks" class="text-danger"></span>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Save Report</button>
+            <a asp-action="TodayQueue" class="btn btn-secondary ms-2">Cancel</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

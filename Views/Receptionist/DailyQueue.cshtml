@@ -1,0 +1,77 @@
+@model List<QueueItem>
+@{
+    ViewData["Title"] = "Daily Queue";
+    var selectedDate = ViewBag.SelectedDate as string ?? DateTime.Today.ToString("yyyy-MM-dd");
+}
+
+<div class="mt-4">
+    <h2>Daily Queue</h2>
+
+    <form method="get" class="row g-3 mt-3 mb-4">
+        <div class="col-auto">
+            <label for="date" class="visually-hidden">Date</label>
+            <input type="date" class="form-control" id="date" name="date" value="@selectedDate">
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-primary mb-3">Filter</button>
+        </div>
+    </form>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">No queue items found for selected date.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Token</th>
+                        <th>Patient</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold">@item.TokenNumber</td>
+                            <td>@item.PatientName</td>
+                            <td>
+                                <span class="badge @(item.Status?.ToLower() == "done" ? "bg-success" : (item.Status?.ToLower() == "waiting" ? "bg-warning text-dark" : "bg-primary"))">
+                                    @item.Status
+                                </span>
+                            </td>
+                            <td>
+                                <form asp-action="UpdateQueueStatus" method="post" class="d-inline">
+                                    <input type="hidden" name="id" value="@item.Id" />
+                                    <input type="hidden" name="returnDate" value="@selectedDate" />
+                                    <div class="input-group input-group-sm" style="width: 200px;">
+                                        <select name="status" class="form-select">
+                                            <option value="waiting" selected="@(item.Status?.ToLower() == "waiting")">Waiting</option>
+                                            <option value="in-progress" selected="@(item.Status?.ToLower() == "in-progress" || item.Status?.ToLower() == "in_progress")">In Progress</option>
+                                            <option value="done" selected="@(item.Status?.ToLower() == "done")">Done</option>
+                                            <option value="skipped" selected="@(item.Status?.ToLower() == "skipped")">Skipped</option>
+                                        </select>
+                                        <button type="submit" class="btn btn-outline-secondary">Update</button>
+                                    </div>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

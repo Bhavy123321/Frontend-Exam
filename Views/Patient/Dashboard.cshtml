@@ -1,0 +1,33 @@
+@{
+    ViewData["Title"] = "Patient Dashboard";
+}
+
+<div class="container mt-4">
+    <h2>Patient Dashboard</h2>
+    <div class="row mt-4">
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Book Appointment</h5>
+                    <a asp-action="BookAppointment" class="btn btn-primary mt-2">Book Now</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h5 class="card-title">My Appointments</h5>
+                    <a asp-action="MyAppointments" class="btn btn-secondary mt-2">View</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h5 class="card-title">My Prescriptions</h5>
+                    <a asp-action="MyPrescriptions" class="btn btn-info mt-2">View</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
